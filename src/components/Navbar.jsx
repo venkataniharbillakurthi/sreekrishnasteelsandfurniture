@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Search, ShoppingBag, Menu, X, ChevronDown, Sparkles, ArrowRight, Home, Grid, Ruler } from 'lucide-react';
 import { CATEGORIES, BRAND_NAME } from '../data/furnitureData';
 
@@ -10,38 +10,13 @@ export default function Navbar({
   isMobileMenuOpen,
   setIsMobileMenuOpen
 }) {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isCatalogOpen, setIsCatalogOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      // Trigger sticky header only when scrolled past the hero viewport
-      if (window.scrollY > 400) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      <div className="bg-[#1E3A2F] text-[#FAF8F5] text-[11px] sm:text-xs py-2 px-3 sm:px-4 text-center font-medium tracking-wide flex items-center justify-center gap-2">
-        <Sparkles className="w-3.5 h-3.5 text-stone-300 animate-pulse shrink-0" />
-        <span className="truncate">Complimentary white glove inside delivery over $500</span>
-        <span className="hidden md:inline text-stone-400">• FSC-Certified Solid Oak</span>
-      </div>
-
-      {/* Sticky Header: Smoothly slides down when scrolled past the hero */}
+      {/* Sticky Header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'translate-y-0 opacity-100 bg-white/95 backdrop-blur-md border-b border-black/5 shadow-sm py-2.5 sm:py-3'
-            : '-translate-y-full opacity-0 pointer-events-none'
-        }`}
+        className="sticky top-0 z-40 bg-[#FBF8F1] border-b border-amber-200 shadow-sm py-2.5 sm:py-3"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
@@ -51,14 +26,14 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="lg:hidden p-2 -ml-2 text-stone-800 hover:text-stone-900 rounded-full hover:bg-black/5 transition active:scale-95"
+                className="lg:hidden p-2 -ml-2 text-stone-700 hover:text-amber-800 rounded-full hover:bg-amber-100 transition active:scale-95"
                 aria-label="Open navigation menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
               <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700">
-                <a href="#hero" className="hover:text-forest transition-colors">Home</a>
+                <a href="#hero" className="hover:text-amber-800 transition-colors">Home</a>
 
                 {/* Catalog Dropdown */}
                 <div 
@@ -68,11 +43,11 @@ export default function Navbar({
                 >
                   <button 
                     type="button"
-                    className="flex items-center gap-1 hover:text-forest transition-colors py-2"
+                    className="flex items-center gap-1 hover:text-amber-800 transition-colors py-2"
                     onClick={() => setIsCatalogOpen(!isCatalogOpen)}
                   >
                     <span>Catalog</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isCatalogOpen ? 'rotate-180 text-forest' : ''}`} />
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isCatalogOpen ? 'rotate-180 text-amber-800' : ''}`} />
                   </button>
 
                   {/* Mega Dropdown Panel */}
@@ -117,19 +92,29 @@ export default function Navbar({
                   )}
                 </div>
 
-                <a href="#materials" className="hover:text-forest transition-colors">Materials</a>
-                <a href="#palette-finder" className="hover:text-forest transition-colors">Mood & Palettes</a>
-                <a href="#journal" className="hover:text-forest transition-colors">Journal</a>
+                <a href="#materials" className="hover:text-amber-800 transition-colors">Materials</a>
+                <a href="#palette-finder" className="hover:text-amber-800 transition-colors">Mood & Palettes</a>
+                <a href="#journal" className="hover:text-amber-800 transition-colors">Journal</a>
               </nav>
             </div>
 
-            {/* Center: Brand Logo Wordmark */}
-            <div className="text-center">
-              <a href="#hero" className="inline-block group">
-                <span className="font-display font-medium text-2xl sm:text-3xl tracking-tight text-[#1E3A2F]">
-                  {BRAND_NAME}
-                </span>
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#B85D3B] ml-1 mb-1 transition-transform group-hover:scale-125"></span>
+            {/* Center: Brand Logos */}
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+              <a
+                href="#hero"
+                className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-[#2b200a] px-1.5 py-0.5 sm:px-2 sm:py-1 border border-amber-400/70 shadow-[0_0_16px_rgba(217,160,40,0.5)] hover:shadow-[0_0_20px_rgba(217,160,40,0.7)] transition-shadow"
+                aria-label="Sree Krishna Steels and Furniture home"
+              >
+                <img
+                  src="/assets/DFurniture_logo.png"
+                  alt="D Furniture"
+                  className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
+                />
+                <img
+                  src="/assets/netra_brand_logo.png"
+                  alt="Netra Brand"
+                  className="h-10 w-10 sm:h-12 sm:w-12 object-contain"
+                />
               </a>
             </div>
 
@@ -138,7 +123,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenSearch}
-                className="p-2 sm:p-2.5 rounded-full text-stone-700 hover:text-stone-900 hover:bg-stone-200/50 transition-colors flex items-center gap-2 text-xs font-medium active:scale-95"
+                className="p-2 sm:p-2.5 rounded-full text-stone-700 hover:text-amber-800 hover:bg-amber-100 transition-colors flex items-center gap-2 text-xs font-medium active:scale-95"
                 aria-label="Search furniture"
               >
                 <Search className="w-4 h-4" />
@@ -148,12 +133,12 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onOpenCart}
-                className="relative flex items-center gap-2 bg-[#1E3A2F] text-white hover:bg-[#152a22] transition-colors rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold shadow-sm active:scale-95"
+                className="relative flex items-center gap-2 bg-[#E8D39A] text-stone-800 hover:bg-[#DFC47B] transition-colors rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold shadow-sm active:scale-95"
                 aria-label="Shopping bag"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span className="hidden sm:inline">Bag</span>
-                <span className="bg-white text-[#1E3A2F] px-1.5 py-0.2 rounded-full font-bold text-[11px] min-w-5 text-center">
+                <span className="bg-white text-stone-700 px-1.5 py-0.2 rounded-full font-bold text-[11px] min-w-5 text-center">
                   {cartCount}
                 </span>
               </button>
@@ -165,10 +150,10 @@ export default function Navbar({
 
       {/* Floating Mobile Bottom Dock */}
       <div className="lg:hidden fixed bottom-3 inset-x-4 z-40 pointer-events-none">
-        <div className="max-w-md mx-auto pointer-events-auto bg-[#FAF8F5]/90 backdrop-blur-xl border border-stone-300/70 shadow-2xl rounded-full p-1.5 flex items-center justify-around text-stone-700">
+        <div className="max-w-md mx-auto pointer-events-auto bg-[#FBF8F1]/95 backdrop-blur-xl border border-amber-200 shadow-2xl rounded-full p-1.5 flex items-center justify-around text-stone-700">
           <a
             href="#hero"
-            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-forest active:scale-95 transition"
+            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-amber-800 active:scale-95 transition"
           >
             <Home className="w-4 h-4 mb-0.5" />
             <span>Home</span>
@@ -179,7 +164,7 @@ export default function Navbar({
               onSelectCategory('all');
               document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-forest active:scale-95 transition"
+            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-amber-800 active:scale-95 transition"
           >
             <Grid className="w-4 h-4 mb-0.5" />
             <span>Catalog</span>
@@ -187,7 +172,7 @@ export default function Navbar({
 
           <a
             href="#materials"
-            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-forest active:scale-95 transition"
+            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-amber-800 active:scale-95 transition"
           >
             <Sparkles className="w-4 h-4 mb-0.5" />
             <span>Materials</span>
@@ -195,7 +180,7 @@ export default function Navbar({
 
           <button
             onClick={onOpenSearch}
-            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-forest active:scale-95 transition"
+            className="flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-stone-600 hover:text-amber-800 active:scale-95 transition"
           >
             <Search className="w-4 h-4 mb-0.5" />
             <span>Search</span>
@@ -203,12 +188,12 @@ export default function Navbar({
 
           <button
             onClick={onOpenCart}
-            className="relative flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-forest active:scale-95 transition"
+            className="relative flex flex-col items-center py-1 px-3 text-[10px] font-semibold text-amber-800 active:scale-95 transition"
           >
             <div className="relative">
               <ShoppingBag className="w-4 h-4 mb-0.5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-2 bg-[#B85D3B] text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                <span className="absolute -top-1 -right-2 bg-[#E8D39A] text-stone-800 text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
                   {cartCount}
                 </span>
               )}

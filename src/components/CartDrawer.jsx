@@ -20,11 +20,11 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantit
 
   const handleApplyPromo = (e) => {
     e.preventDefault();
-    if (promoCode.trim().toUpperCase() === 'FORMREST10' || promoCode.trim().toUpperCase() === 'WELCOME') {
+    if (promoCode.trim().toUpperCase() === 'SKL10' || promoCode.trim().toUpperCase() === 'WELCOME') {
       setDiscountPercent(10);
       setPromoMessage('10% VIP Welcome discount applied!');
     } else {
-      setPromoMessage('Code not recognized. Try "FORMREST10"');
+      setPromoMessage('Code not recognized. Try "SKL10"');
     }
   };
 
@@ -201,7 +201,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantit
             <form onSubmit={handleApplyPromo} className="flex gap-2">
               <input
                 type="text"
-                placeholder="Promo Code (FORMREST10)"
+                placeholder="Promo Code (SKL10)"
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
                 className="flex-1 text-xs bg-stone-50 border border-stone-200 rounded-full px-3.5 sm:px-4 py-2 focus:outline-none focus:border-forest"

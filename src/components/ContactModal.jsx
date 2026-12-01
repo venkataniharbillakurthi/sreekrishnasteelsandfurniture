@@ -37,7 +37,7 @@ export default function ContactModal({ isOpen, onClose }) {
         </button>
 
         <div className="text-xs uppercase tracking-widest text-[#1E3A2F] font-semibold mb-1">
-          STUDIO CONSULTATION
+          SKL FURNITURE • SREE KRISHNA STEELS & FURNITURE
         </div>
         <h3 className="text-2xl font-medium text-stone-900 mb-2 font-display">
           Let's talk about your space.

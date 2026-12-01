@@ -86,13 +86,6 @@ export default function App() {
     setCartItems([]);
   };
 
-  const handleSelectProductById = (id) => {
-    const prod = PRODUCTS.find(p => p.id === id);
-    if (prod) {
-      setQuickViewProduct(prod);
-    }
-  };
-
   const totalCartCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
 
   return (
@@ -126,15 +119,8 @@ export default function App() {
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        {/* 1. Exact Formrest Hero Carousel with Integrated Floating Frosted Header */}
-        <HeroSlider
-          onSelectProductById={handleSelectProductById}
-          onOpenCart={() => setIsCartOpen(true)}
-          onOpenSearch={() => setIsSearchOpen(true)}
-          onSelectCategory={setActiveCategory}
-          cartCount={totalCartCount}
-          onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
-        />
+        {/* 1. Full-width brand hero image */}
+        <HeroSlider />
 
         {/* 2. Category Grid: "FIND YOUR STARTING POINT" */}
         <CategoryGrid

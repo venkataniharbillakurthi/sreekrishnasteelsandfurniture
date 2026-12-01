@@ -44,60 +44,6 @@ export const CATEGORIES = [
   }
 ];
 
-export const HERO_SLIDES = [
-  {
-    id: "slide-1",
-    eyebrow: "LIVING, WITH COLOUR",
-    headingLines: ["A little colour.", "A lot of home."],
-    subtext: "Considered furniture for rooms that feel like you.",
-    ctaText: "Explore the collection",
-    categoryTarget: "seating",
-    bgImage: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-hero-light-v3-ledge-desktop.png",
-    bgImageMobile: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-hero-light-v3-ledge-mobile.png",
-    productPill: {
-      id: "ledge-sofa",
-      title: "Ledge 2-Seat Sofa",
-      finish: "Oat linen",
-      price: "$1,480.00",
-      image: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-20261011-ledge-oat.png"
-    }
-  },
-  {
-    id: "slide-2",
-    eyebrow: "A QUIETER KIND OF COMFORT",
-    headingLines: ["A quieter kind", "of comfort."],
-    subtext: "Sculpted proportions and tactile bouclé upholstery designed for restful spaces that breathe.",
-    ctaText: "Explore the Cove Chair",
-    categoryTarget: "seating",
-    bgImage: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-hero-light-v3-cove-desktop.png",
-    bgImageMobile: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-hero-light-v3-cove-desktop.png",
-    productPill: {
-      id: "cove-lounge-chair",
-      title: "The Cove Lounge Chair",
-      finish: "Oat bouclé",
-      price: "$690.00",
-      image: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-20261011-cove-oat.png"
-    }
-  },
-  {
-    id: "slide-3",
-    eyebrow: "MODERN GATHERING",
-    headingLines: ["Good company.", "Room for more."],
-    subtext: "Solid natural timber with subtle chamfered edges crafted to age with warmth over decades.",
-    ctaText: "View Gather Table",
-    categoryTarget: "tables",
-    bgImage: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-hero-light-v3-gather-desktop.png",
-    bgImageMobile: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-hero-light-v3-gather-desktop.png",
-    productPill: {
-      id: "gather-table",
-      title: "Gather Dining Table",
-      finish: "Natural oak",
-      price: "$1,850.00",
-      image: "https://formrest-furniture.myshopify.com/cdn/shop/files/formrest-20261011-gather-table-master.png"
-    }
-  }
-];
-
 export const PRODUCTS = [
   {
     id: "ledge-sofa",
